@@ -1,322 +1,104 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tienda de Vapers</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="favicon.jpg" type="image/png" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#300d2c">
+  <title>VAPEZRT · Catálogo de pods en Zárate</title>
+  <link rel="icon" href="favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<a href="https://wa.me/5493487652952" class="wsp-fijo" target="_blank" aria-label="WhatsApp">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="icono-wsp">
-</a>
-
-
-
-  <header class="site-header" id="inicio">
-    <div class="header-glass">
-      <div class="header-bar">
-        <a class="header-logo" href="#inicio" aria-label="Ir al inicio">
-          <span>VAPEZRT</span>
-        </a>
-        <nav class="header-nav" aria-label="Secciones principales">
-          <a href="#productos">Productos</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-        <a href="admin.html" class="header-admin" aria-label="Administración">Admin</a>
-        <a class="header-cta" href="https://wa.me/5493487652952" target="_blank" rel="noopener">Comprar ahora</a>
-      </div>
+<body id="inicio">
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="wordmark" href="#inicio" aria-label="VAPEZRT, inicio">VAPEZRT</a>
+      <nav aria-label="Navegación principal">
+        <a class="nav-catalogo" href="#productos">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-admin" href="admin.html">Admin</a>
+      </nav>
     </div>
   </header>
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-surface">
-      <div class="hero-media">
-        <div class="hero-slide active" data-index="0" aria-hidden="false">
-          <img src="/assets/2023_1120_Ignite_Lifestyle_MikeKirschbaum_016_1_1000x.webp" alt="Dispositivo vape color negro iluminado" />
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-slide active"><img src="assets/ribera-1.webp" alt="El puente y el Paraná bajo un cielo coral" fetchpriority="high"></div>
+      <div class="hero-slide" aria-hidden="true"><img src="assets/ribera-2.webp" alt="Reflejos rosados sobre la ribera"></div>
+      <div class="hero-slide" aria-hidden="true"><img src="assets/ribera-3.webp" alt="La costanera de Zárate al anochecer"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="place"><span aria-hidden="true">●</span> Zárate y alrededores</p>
+          <h1 id="hero-title">Modelos<br>y sabores<span>.</span></h1>
+          <form class="search-bar" role="search" action="#productos">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" for="buscador">Buscar por modelo o sabor</label>
+            <input id="buscador" type="search" placeholder="Buscar por modelo o sabor" autocomplete="off">
+            <button type="submit" aria-label="Ver resultados">→</button>
+          </form>
         </div>
-        <div class="hero-slide" data-index="1" aria-hidden="true">
-          <img src="assets/Imagen de WhatsApp 2025-07-17 a las 22.23.09_bf985f76.webp.jpg" alt="Variedad de vapers sobre fondo azul" loading="lazy" />
-        </div>
-        <div class="hero-slide" data-index="2" aria-hidden="true">
-          <img src="/assets/Imagen de WhatsApp 2025-07-18 a las 01.27.53_af5c1526.jpg" alt="Detalle de pod con luces de neón" loading="lazy" />
-        </div>
-      </div>
-      <div class="hero-inner">
-        <div class="hero-message-card">
-          <span class="hero-badge">Experiencias premium</span>
-          <h1 id="hero-title">Explorá nuestros sabores</h1>
-          <p>Los mejores pods desechables para que encuentres tu vape ideal al instante.</p>
-          <div class="hero-actions">
-            <a class="hero-btn hero-btn-primary" href="#productos">Ver productos</a>
-            <a class="hero-btn hero-btn-secondary" href="https://wa.me/5493487652952" target="_blank" rel="noopener">Asesoramiento</a>
-          </div>
+        <div class="slide-controls">
+          <button class="hero-control-prev" type="button" aria-label="Mostrar imagen anterior">←</button>
+          <div class="hero-dots" role="tablist" aria-label="Imágenes de la ribera"></div>
+          <button class="hero-control-next" type="button" aria-label="Mostrar imagen siguiente">→</button>
         </div>
       </div>
-      <button class="hero-control hero-control-prev" type="button" aria-label="Mostrar imagen anterior">
-        <span aria-hidden="true">&#8592;</span>
+    </section>
+    <section class="catalog wrap" id="productos" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title" tabindex="-1">Catálogo</h2>
+        <span id="result-count" class="result-count" aria-live="polite"></span>
+      </div>
+      <p id="catalog-status" role="status">Cargando productos…</p>
+      <div class="catalog-layout" hidden>
+        <div class="list-panel">
+          <h3>Sabores</h3>
+          <div id="lista-productos" class="product-list"></div>
+        </div>
+        <div id="preview" class="preview">
+          <article id="detalle" class="detail-card" aria-labelledby="detail-name">
+            <div class="detail-media"><img id="detail-image" alt="" hidden><span class="photo-fallback">Imagen no disponible</span></div>
+            <div class="detail-copy">
+              <span id="detail-badge" class="product-badge" hidden></span>
+              <h3 id="detail-name"></h3>
+              <p id="detail-flavor" class="detail-flavor"></p>
+              <p id="detail-price" class="detail-price" hidden></p>
+              <div class="detail-actions">
+                <a class="action" id="detail-whatsapp" target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+                <button class="secondary expand-detail" type="button">Ampliar ficha</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="ficha" aria-labelledby="detail-name">
+    <form method="dialog"><button class="secondary" aria-label="Cerrar ficha">Cerrar <span aria-hidden="true">×</span></button></form>
+  </dialog>
+  <template id="fila-producto">
+    <div class="product-row">
+      <button type="button" class="product-select" aria-pressed="false">
+        <span class="thumb"><img alt="" hidden><span class="thumb-fallback" aria-hidden="true">VZ</span></span>
+        <span class="row-copy"><strong></strong><span class="row-flavor"></span><small class="row-extra" hidden></small></span>
+        <span class="chevron" aria-hidden="true">›</span>
       </button>
-      <button class="hero-control hero-control-next" type="button" aria-label="Mostrar imagen siguiente">
-        <span aria-hidden="true">&#8594;</span>
-      </button>
-      <div class="hero-dots" role="tablist" aria-label="Cambiar imagen del hero"></div>
+      <a class="row-whatsapp" target="_blank" rel="noopener"><span aria-hidden="true">↗</span></a>
     </div>
-  </section>
-
-
-<section class="productos-section">
-  <div class="section-container">
-    <div class="productos-intro">
-      <span class="badge">Nueva temporada</span>
-      <h2>Descubrí tu vape ideal para tu estilo</h2>
-      <p>Elegí entre los pods desechables más buscados del mercado para que disfrutes sabores intensos y experiencias premium en cada calada.</p>
-      <div class="productos-beneficios">
-        <div class="beneficio">🚚 Envíos rápidos en toda la zona</div>
-        <div class="beneficio">💬 Asesoramiento personalizado 24/7</div>
-        <div class="beneficio">🎯 Productos 100% originales</div>
+  </template>
+  <footer id="contacto">
+    <div class="wrap footer-inner">
+      <div><a href="#inicio" class="wordmark">VAPEZRT</a><p>Entregas en Zárate y alrededores</p></div>
+      <div class="footer-links">
+        <a href="https://instagram.com/vapezrt_" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://wa.me/5493487652952" target="_blank" rel="noopener">Asesoramiento por WhatsApp ↗</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="busqueda-section">
-  <div class="section-container">
-    <div class="hero-card">
-      <div class="hero-contenido">
-        <span class="hero-badge">Buscá tu próximo pod</span>
-        <h2>Encontrá tu sabor favorito</h2>
-        <p>Filtrá por marca, sabor o formato y descubrí qué vaper combina mejor con tu estilo.</p>
-        <form class="hero-busqueda" role="search">
-          <label class="sr-only" for="buscador">Buscar productos</label>
-          <input type="search" id="buscador" name="buscador" placeholder="Buscar productos... 🔍" autocomplete="off" />
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="productos-grid-section">
-  <div class="section-container">
-    <main id="productos" class="productos">
-      <!-- Acá se insertan los productos -->
-    </main>
-  </div>
-</section>
-
-
-  <footer id="contacto" class="footer">
-  <div class="section-container footer-contenido">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h2>VAPEZRT</h2>
-        <p>🔥 Nos apasiona crear experiencias únicas de vapeo. Descubrí los lanzamientos, sabores edición limitada y promociones exclusivas para tu estilo.</p>
-      </div>
-
-      <div class="footer-cta">
-        <div class="footer-cta-card">
-          <h3>¿Listo para tu próximo sabor?</h3>
-          <p>Escribinos y conseguí asesoramiento en segundos. Nuestro team está online para ayudarte a elegir el pod perfecto.</p>
-          <a class="btn-wsp-outline" href="https://wa.me/5493487652952" target="_blank" rel="noopener">Hablar por WhatsApp</a>
-        </div>
-      </div>
-
-      <div class="footer-contacto">
-        <h3>Contactanos</h3>
-        <ul>
-          <li><span>WhatsApp</span><a href="https://wa.me/5493487652952" target="_blank">+54 9 3487 652952</a></li>
-          <li><span>Instagram</span><a href="https://instagram.com/vapezrt_" target="_blank">@vapezrt_</a></li>
-          <li><span>Ubicación</span><p>Entrega en Zárate y alrededores</p></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-copy">
-      <p>&copy; 2025 VAPEZRT. Todos los derechos reservados.</p>
-    </div>
-  </div>
-</footer>
-
-
-<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nombre">
-  <div class="modal-content">
-    <button id="cerrarModal" class="modal-close" type="button" aria-label="Cerrar modal">
-      <span aria-hidden="true">&times;</span>
-    </button>
-    <div class="modal-media">
-      <img id="modal-img" src="" alt="" />
-    </div>
-    <div class="modal-details">
-      <h3 id="modal-nombre"></h3>
-      <p id="modal-sabor"></p>
-      <div class="modal-actions">
-        <a id="modal-wsp" href="#" target="_blank" rel="noopener" class="modal-action-primary btn-wsp">Añadir</a>
-        <button type="button" id="modal-close-secondary" class="modal-action-secondary">Cerrar</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<script src="scripts/main.js" defer></script>
-<script type="module" src="scripts/firebase.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const prevBtn = document.querySelector('.hero-control-prev');
-  const nextBtn = document.querySelector('.hero-control-next');
-  const dotsContainer = document.querySelector('.hero-dots');
-  const AUTOPLAY_DELAY = 5000;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0;
-  let autoplayId = null;
-
-  if (!slides.length) {
-    return;
-  }
-
-  const dots = [];
-
-  slides.forEach((slide, index) => {
-    slide.id = `hero-slide-${index}`;
-    slide.dataset.index = String(index);
-    slide.setAttribute('role', 'group');
-    slide.setAttribute('aria-roledescription', 'slide');
-    slide.setAttribute('aria-label', `${index + 1} de ${slides.length}`);
-    slide.setAttribute('aria-hidden', index === current ? 'false' : 'true');
-
-    if (dotsContainer) {
-      const dot = document.createElement('button');
-      dot.className = 'hero-dot';
-      dot.type = 'button';
-      dot.dataset.slide = String(index);
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-controls', slide.id);
-      dot.setAttribute('aria-label', `Mostrar imagen ${index + 1} de ${slides.length}`);
-      dot.setAttribute('aria-selected', index === current ? 'true' : 'false');
-      dot.setAttribute('tabindex', index === current ? '0' : '-1');
-      dotsContainer.appendChild(dot);
-      dots.push(dot);
-    }
-  });
-
-  function goToSlide(index) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, idx) => {
-      const isActive = idx === current;
-      slide.classList.toggle('active', isActive);
-      slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+  </footer>
+  <a class="floating-contact" href="https://wa.me/5493487652952" target="_blank" rel="noopener" aria-label="Abrir WhatsApp"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt=""><span>WhatsApp</span></a>
+  <script src="scripts/main.js" defer></script>
+  <script type="module">
+    import('./scripts/firebase.js').catch(() => {
+      document.getElementById('catalog-status').textContent = 'No se pudieron cargar los productos.';
     });
-
-    dots.forEach((dot, idx) => {
-      const isActive = idx === current;
-      dot.classList.toggle('active', isActive);
-      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      dot.setAttribute('tabindex', isActive ? '0' : '-1');
-    });
-  }
-
-  function showNext() {
-    goToSlide(current + 1);
-  }
-
-  function showPrev() {
-    goToSlide(current - 1);
-  }
-
-  function stopAutoplay() {
-    if (autoplayId !== null) {
-      clearInterval(autoplayId);
-      autoplayId = null;
-    }
-  }
-
-  function startAutoplay() {
-    if (prefersReducedMotion.matches || slides.length < 2) {
-      return;
-    }
-
-    stopAutoplay();
-    autoplayId = window.setInterval(showNext, AUTOPLAY_DELAY);
-  }
-
-  function restartAutoplay() {
-    stopAutoplay();
-    startAutoplay();
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      showPrev();
-      restartAutoplay();
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      showNext();
-      restartAutoplay();
-    });
-  }
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const target = Number(dot.dataset.slide || 0);
-      goToSlide(target);
-      restartAutoplay();
-    });
-
-    dot.addEventListener('keydown', (event) => {
-      const key = event.key;
-      if (key === 'Enter' || key === ' ') {
-        event.preventDefault();
-        const target = Number(dot.dataset.slide || 0);
-        goToSlide(target);
-        restartAutoplay();
-      }
-
-      if (key === 'ArrowRight' || key === 'ArrowLeft') {
-        event.preventDefault();
-        const delta = key === 'ArrowRight' ? 1 : -1;
-        const currentIndex = Number(dot.dataset.slide || 0);
-        const targetIndex = (currentIndex + delta + slides.length) % slides.length;
-        const targetDot = dots[targetIndex];
-        if (targetDot) {
-          targetDot.focus();
-          goToSlide(targetIndex);
-          restartAutoplay();
-        }
-      }
-    });
-  });
-
-  const handleMotionChange = (event) => {
-    if (event.matches) {
-      stopAutoplay();
-    } else {
-      startAutoplay();
-    }
-  };
-
-  if (typeof prefersReducedMotion.addEventListener === 'function') {
-    prefersReducedMotion.addEventListener('change', handleMotionChange);
-  } else if (typeof prefersReducedMotion.addListener === 'function') {
-    prefersReducedMotion.addListener(handleMotionChange);
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopAutoplay();
-    } else {
-      startAutoplay();
-    }
-  });
-
-  goToSlide(current);
-  startAutoplay();
-});
-</script>
-
+  </script>
 </body>
 </html>

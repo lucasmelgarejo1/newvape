@@ -38,12 +38,11 @@ try {
 const provider = new GoogleAuthProvider();
 
 const uiLoginButtonHTML = `
-  <div style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:24px">
-    <div style="width:min(520px,100%);text-align:center;background:rgba(15,23,42,0.6);padding:24px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)">
-      <p style="margin:0 0 12px">Inicia sesión con Google para acceder al panel de administración.</p>
+  <section class="admin-login">
+      <h2>Administración</h2>
+      <p>Ingresá con tu cuenta de Google para administrar el catálogo.</p>
       <button id="btnGoogleSign" class="admin-login-btn modal-action-primary">Iniciar con Google</button>
-    </div>
-  </div>
+  </section>
 `;
 
 function bindLoginButton() {
@@ -79,6 +78,8 @@ onAuthStateChanged(auth, async (user) => {
   const root = document.getElementById("admin-root");
   console.log('[gate:auth]', user ? 'signed-in' : 'signed-out', user?.uid || null);
   if (!root) return;
+  const toolbar = document.querySelector('.admin-toolbar');
+  toolbar.hidden = true;
 
   if (!user) {
     root.innerHTML = uiLoginButtonHTML;
@@ -94,11 +95,12 @@ onAuthStateChanged(auth, async (user) => {
     if (snap.exists()) console.log('[gate:role:data]', snap.data());
 
     if (snap.exists() && snap.data().role === "admin") {
+      toolbar.hidden = false;
       // mount skeleton with admin-productos container
       root.innerHTML = `
         <section class="productos-grid-section">
           <div class="section-container">
-            <main id="admin-productos" class="productos"></main>
+            <div id="admin-productos" class="productos"></div>
           </div>
         </section>
       `;

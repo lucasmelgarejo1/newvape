@@ -1,118 +1,32 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Admin - VAPEZRT</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#300d2c">
+  <title>Inventario · VAPEZRT</title>
+  <link rel="icon" href="favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <!-- LIST-VIEW: toolbar estática para que el script la reutilice (Nuevo, Lista, búsqueda) -->
-  <div class="admin-toolbar">
-    <div class="admin-toolbar__inner">
-      <button id="btnAddTile" class="modal-action-primary" aria-label="Nuevo producto">Nuevo producto</button>
-      <input id="adminSearch" type="search" placeholder="Buscar por nombre..." aria-label="Buscar productos por nombre" class="hero-busqueda" style="max-width:320px;">
-      <button id="btn-grid"  class="modal-action-secondary" type="button" aria-pressed="true">Cards</button>
-      <button id="btn-lista" class="modal-action-secondary" type="button" aria-pressed="false">Lista</button>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="wordmark" href="index.html">VAPEZRT</a>
+      <nav aria-label="Navegación principal"><a href="index.html#productos">Catálogo</a><a class="nav-admin" href="admin.html" aria-current="page">Admin</a></nav>
     </div>
-  </div>
-
-  <main id="admin-root" class="admin-panel">Cargando panel…</main>
-
+  </header>
+  <section class="admin-hero"><div class="wrap"><h1>Inventario<span>.</span></h1></div></section>
+  <main class="wrap admin-panel">
+    <div class="admin-toolbar" hidden>
+      <button id="btnAddTile" class="modal-action-primary" type="button">Nuevo producto</button>
+      <input id="adminSearch" type="search" placeholder="Buscar por nombre…" aria-label="Buscar productos por nombre">
+      <div class="view-modes">
+        <button id="btn-grid" class="modal-action-secondary" type="button" aria-pressed="true">Tarjetas</button>
+        <button id="btn-lista" class="modal-action-secondary" type="button" aria-pressed="false">Lista</button>
+      </div>
+    </div>
+    <div id="admin-root">Cargando panel…</div>
+  </main>
   <script type="module" src="scripts/admin.gate.js"></script>
-</body>
-</html>
-  </script>
-
-  <script type="module" src="scripts/admin.gate.js"></script>
-</body>
-</html>
-          
-
-  <style>
-    .admin-panel {
-      padding: var(--space-24);
-      min-height: 100vh;
-    }
-
-    .admin-toolbar {
-      display: flex;
-      gap: var(--space-16);
-      margin-bottom: var(--space-24);
-      flex-wrap: wrap;
-    }
-
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: rgba(15, 23, 42, 0.5);
-      border-radius: var(--radius-surface);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
-    }
-
-    .admin-table th,
-    .admin-table td {
-      padding: var(--space-16);
-      text-align: left;
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .admin-table thead th {
-      background: rgba(15, 23, 42, 0.7);
-      font-weight: 600;
-    }
-
-    .product-thumb {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .form-group {
-      margin-bottom: var(--space-16);
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: var(--space-8);
-      color: var(--color-text);
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-surface);
-      border: 1px solid var(--glass-border);
-      background: rgba(15, 23, 42, 0.6);
-      color: var(--color-text);
-    }
-
-    .form-group input:focus {
-      outline: none;
-      border-color: var(--glass-border-strong);
-      box-shadow: 0 0 0 3px rgba(255, 151, 112, 0.25);
-    }
-
-    .load-more {
-      display: block;
-      width: 100%;
-      padding: var(--space-16);
-      margin-top: var(--space-24);
-      background: rgba(15, 23, 42, 0.5);
-      border: 1px solid var(--glass-border);
-      color: var(--color-text);
-      border-radius: var(--radius-surface);
-      cursor: pointer;
-    }
-
-    .load-more:hover {
-      background: rgba(15, 23, 42, 0.7);
-    }
-  </style>
-
-  <script type="module" src="scripts/admin.gate.js"></script>
-  <script type="module" src="scripts/admin.products.js"></script>
 </body>
 </html>

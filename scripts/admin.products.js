@@ -78,15 +78,15 @@ export async function initAdminProducts() {
       statsContainer.className = 'admin-stats';
       statsContainer.innerHTML = `
         <div class="stat-card" id="stat-total">
-          <div class="stat-label">Total de<br>Productos</div>
+          <div class="stat-label">Productos</div>
           <div class="stat-value" id="stat-total-products">0</div>
         </div>
         <div class="stat-card" id="stat-stock">
-          <div class="stat-label">Total de<br>Stock</div>
+          <div class="stat-label">Stock total</div>
           <div class="stat-value" id="stat-total-stock">0</div>
         </div>
         <div class="stat-card" id="stat-average">
-          <div class="stat-label">Stock<br>Promedio</div>
+          <div class="stat-label">Stock promedio</div>
           <div class="stat-value" id="stat-average-stock">0</div>
         </div>
       `;
@@ -147,7 +147,9 @@ export async function initAdminProducts() {
     // LIST-VIEW: si abren modal desde "Nuevo producto", volver a modo grid
     if (btnAddTile) btnAddTile.addEventListener('click', () => {
       viewMode = 'grid';
+      btnGrid?.setAttribute('aria-pressed', 'true');
       if (btnLista) btnLista.setAttribute('aria-pressed', 'false');
+      renderGrid(adminSearch?.value.trim().toLowerCase() || "");
     });
 
     if (adminSearch) adminSearch.addEventListener('input', (e) => renderGrid(e.target.value.trim().toLowerCase()));
