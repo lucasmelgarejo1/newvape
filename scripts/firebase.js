@@ -54,6 +54,9 @@ function seleccionar(fila) {
   mostrarFoto(document.getElementById("detail-image"), producto.imagen, producto.nombre);
   document.getElementById("detail-name").textContent = producto.nombre;
   document.getElementById("detail-flavor").textContent = producto.sabor || "";
+  const descripcion = document.getElementById("detail-description");
+  descripcion.textContent = producto.descripcion || "";
+  descripcion.hidden = !descripcion.textContent;
   document.getElementById("detail-whatsapp").href = fila.enlace.href;
   const etiqueta = document.getElementById("detail-badge");
   etiqueta.textContent = producto.badge || producto.etiqueta || "";

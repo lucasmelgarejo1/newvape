@@ -119,6 +119,10 @@ export async function initAdminProducts() {
               <input id="p_sabor" name="sabor" type="text" minlength="3" required>
             </div>
             <div class="form-group">
+              <label for="p_descripcion">Descripción del sabor</label>
+              <input id="p_descripcion" name="descripcion" type="text">
+            </div>
+            <div class="form-group">
               <label for="p_stock">Stock</label>
               <input id="p_stock" name="stock" type="number" min="0" value="0" required>
             </div>
@@ -357,6 +361,7 @@ export async function initAdminProducts() {
         if (fImagen) fImagen.value = producto.imagen || "";
         if (fNombre) fNombre.value = producto.nombre || "";
         if (fSabor) fSabor.value = producto.sabor || "";
+        formEl.elements.descripcion.value = producto.descripcion || "";
         if (fStock) fStock.value = String(producto.stock ?? 0);
       } else {
         // nuevo producto (modo por defecto)
@@ -385,6 +390,7 @@ export async function initAdminProducts() {
         if (fImagen) fImagen.value = producto.imagen || "";
         if (fNombre) fNombre.value = producto.nombre || "";
         if (fSabor) fSabor.value = producto.sabor || "";
+        document.getElementById("p_descripcion").value = producto.descripcion || "";
         if (fStock) fStock.value = String(producto.stock ?? 0);
         const titleEl = document.getElementById("modal-title");
         if (titleEl) titleEl.textContent = "Editar producto";
@@ -410,23 +416,27 @@ export async function initAdminProducts() {
       const imagen = form.imagen.value?.trim() || "";
       const nombre = form.nombre.value?.trim() || "";
       const sabor = form.sabor.value?.trim() || "";
+      const descripcion = form.elements.descripcion.value.trim();
       const stock = Number(form.stock.value);
       if (!imagen) return alert("Imagen requerida");
       if (nombre.length < 3) return alert("Nombre mínimo 3 caracteres");
       if (sabor.length < 3) return alert("Sabor mínimo 3 caracteres");
       if (!Number.isFinite(stock) || stock < 0) return alert("Stock inválido");
+      const campos = { imagen, nombre, sabor, stock, descripcion };
       try {
         // EDIT-MODE: si hay currentProductId -> updateDoc, sino addDoc (nuevo)
         if (currentProductId) {
-          await updateDoc(doc(db, "productos", currentProductId), { imagen, nombre, sabor, stock: Number(stock) });
+          const idx = cache.findIndex(x => x.id === currentProductId);
+          const anterior = cache[idx];
+          const cambios = Object.fromEntries(Object.entries(campos).filter(([clave, valor]) => valor !== (anterior?.[clave] ?? "")));
+          if (Object.keys(cambios).length) await updateDoc(doc(db, "productos", currentProductId), cambios);
           console.log('[panel:update] ok', currentProductId);
           // actualizar cache localmente y re-render
-          const idx = cache.findIndex(x => x.id === currentProductId);
           if (idx !== -1) {
-            cache[idx] = { id: currentProductId, imagen, nombre, sabor, stock: Number(stock) };
+            cache[idx] = { ...anterior, ...campos };
           } else {
             // si no estaba en cache, agregar al inicio
-            cache.unshift({ id: currentProductId, imagen, nombre, sabor, stock: Number(stock) });
+            cache.unshift({ id: currentProductId, ...campos });
           }
           renderGrid(document.getElementById("adminSearch")?.value?.toLowerCase() || "");
           updateStats(cache); // Actualizar contadores
@@ -436,9 +446,9 @@ export async function initAdminProducts() {
         }
 
         // comportamiento existente: crear nuevo
-        const ref = await addDoc(collection(db, "productos"), { imagen, nombre, sabor, stock: Number(stock) });
+        const ref = await addDoc(collection(db, "productos"), campos);
         console.log('[panel:new] ok', ref.id);
-        const newItem = { id: ref.id, imagen, nombre, sabor, stock: Number(stock) };
+        const newItem = { id: ref.id, ...campos };
         cache.unshift(newItem);
         renderGrid(document.getElementById("adminSearch")?.value?.toLowerCase() || "");
         updateStats(cache); // Actualizar contadores
